@@ -5,7 +5,7 @@ rules:
   - datastream_id: "7a4f551d-9a76-444d-a732-9d136ce02f16"
     name: "Living Room Humidity"
     condition: ">"
-    threshold: 70.0
+    threshold: 80.0
     priority: 5
     cooldown_minutes: 30
 

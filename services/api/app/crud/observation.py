@@ -17,7 +17,7 @@ import redis.asyncio as aioredis
 from typing import Optional
 import os
 
-REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6379/0")
+REDIS_URL = os.getenv("REDIS_URL", "redis://redis:6379/0")
 _redis_client: Optional[aioredis.Redis] = None
 
 async def get_redis_client():

@@ -11,7 +11,7 @@ from logger.logging_config import setup_logging_json, setup_logging_colored
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
-REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6379/0")
+REDIS_URL = os.getenv("REDIS_URL", "redis://redis:6379/0")
 GOTIFY_URL = os.getenv("GOTIFY_URL", "http://gotify:80")
 GOTIFY_TOKEN = os.getenv("GOTIFY_TOKEN", "")
 API_URL = os.getenv("API_URL", "http://api:8000")

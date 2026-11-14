@@ -37,7 +37,7 @@ API_CLIENT_SECRET = os.getenv("API_CLIENT_SECRET", "")
 _api_base = API_URL.split("/api/")[0] if "/api/" in API_URL else API_URL
 API_TOKEN_URL = f"{_api_base}/auth/token"
 
-REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6379/0")
+REDIS_URL = os.getenv("REDIS_URL", "redis://redis:6379/0")
 
 # Gotify configuration
 GOTIFY_URL = os.getenv("GOTIFY_URL", "http://gotify:80")

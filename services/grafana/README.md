@@ -30,6 +30,6 @@ This directory contains a Docker setup for running Grafana for data visualizatio
 
 5. **My Setup**
       
-   ![Your Grafana Dashboard](https://ibb.co/mCLBcs8w)
+   ![Your Grafana Dashboard](https://i.ibb.co/GvKJ5wTL/screenshot-2026-12-10-115333.png)
 
 

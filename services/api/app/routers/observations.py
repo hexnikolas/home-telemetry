@@ -41,7 +41,6 @@ async def read_observations(
         # If "latest" is requested
         if time_start == "latest":
             from sqlalchemy.future import select
-            from sqlalchemy import in_
             stmt = select(Observation)
             if filters.get("datastream_id"):
                 datastream_ids_list = filters["datastream_id"]

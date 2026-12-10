@@ -41,3 +41,19 @@ rules:
     threshold: 0
     priority: 9  # High priority - messages are failing permanently
     cooldown_minutes: 60
+
+  # Datastream: 8cf0f144-7875-4dc1-982f-509958d5a5ea - alert if value below 10
+  - datastream_id: "8cf0f144-7875-4dc1-982f-509958d5a5ea"
+    name: "Peperomia needs water"
+    condition: "<"
+    threshold: 10.0
+    priority: 5
+    cooldown_minutes: 60
+
+  # Datastream: ce53c9b6-a2d0-4da6-8fa6-f0ade620a4c4 - alert if value below 10
+  - datastream_id: "ce53c9b6-a2d0-4da6-8fa6-f0ade620a4c4"
+    name: "Pothos needs water"
+    condition: "<"
+    threshold: 10.0
+    priority: 5
+    cooldown_minutes: 60

@@ -269,7 +269,7 @@ def fetch_open_meteo_data(result_time: Optional[str] = None, is_retry: bool = Fa
         logger.debug("Fetching datastreams for system", extra={"system_id": system_id})
         ds_response = client.get(
             DATASTREAMS_API_URL,
-            params={"system_id": system_id, "limit": 100},
+            params={"system_ids": system_id, "limit": 100},
             headers=auth_headers,
         )
         ds_response.raise_for_status()
@@ -286,6 +286,8 @@ def fetch_open_meteo_data(result_time: Optional[str] = None, is_retry: bool = Fa
         # 3. Map datastreams by name
         ds_mapping = {}
         for ds in datastreams:
+            if str(ds.get("system_id", system_id)) != str(system_id):
+                continue
             name_lower = ds["name"].lower()
             if "temperature" in name_lower:
                 ds_mapping["temperature"] = ds

@@ -2,6 +2,8 @@
 Job tasks for Dramatiq worker
 """
 import os
+import signal
+import socket
 import time
 import json
 from typing import Any, Dict, Optional
@@ -83,6 +85,23 @@ class TokenManager:
 token_manager = TokenManager()
 
 
+def _restart_worker_if_dns_broken() -> None:
+    """
+    Docker's embedded DNS can end up with no upstream servers if the container
+    starts before the host resolvers (Pi-hole/Unbound) are ready, e.g. after a
+    power loss. This never recovers without a container restart, so stop the
+    main dramatiq process (PID 1) and let `restart: unless-stopped` recreate it.
+    """
+    try:
+        socket.getaddrinfo("api.open-meteo.com", 443)
+    except socket.gaierror as exc:
+        logger.error(
+            "DNS resolution is broken, restarting worker so the container re-reads host DNS",
+            extra={"error": str(exc)},
+        )
+        os.kill(os.getppid(), signal.SIGTERM)
+
+
 def _fetch_open_meteo_with_retry(client: httpx.Client, params: Dict[str, Any]) -> Dict[str, Any]:
     """Retry transient network/DNS failures before escalating to Dramatiq retry."""
     last_error: Optional[httpx.RequestError] = None
@@ -107,6 +126,7 @@ def _fetch_open_meteo_with_retry(client: httpx.Client, params: Dict[str, Any]) -
                 time.sleep(OPEN_METEO_REQUEST_RETRY_DELAY_SECONDS)
 
     assert last_error is not None
+    _restart_worker_if_dns_broken()
     raise last_error
 
 
